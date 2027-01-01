@@ -8,21 +8,21 @@
 body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding-bottom: 90px; }
 .header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #0284c7; }
 .header h1 { margin: 0; color: #38bdf8; }
-.filters { text-align: center; padding: 15px; background: #0f172a; position: sticky; top: 0; }
-.search { width: 90%; max-width: 450px; padding: 10px 15px; border-radius: 20px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; margin-bottom: 10px; }
-.tabs button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 15px; margin: 3px; border-radius: 15px; cursor: pointer; font-weight: bold; }
-.tabs button.active { background: #0284c7; }
+.filters { text-align: center; padding: 15px; background: #0f172a; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #1e293b; }
+.search { width: 90%; max-width: 450px; padding: 10px 15px; border-radius: 20px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; margin-bottom: 12px; outline: none; text-align: center; }
+.tabs button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 25px; margin: 0 5px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 16px; }
+.tabs button.active { background: #0284c7; border-color: #38bdf8; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: auto; padding: 15px; }
 .card { background: #1e293b; border: 2px solid #334155; border-radius: 10px; overflow: hidden; text-align: center; cursor: pointer; }
 .card.added { border-color: #22c55e; background: #142921; }
-.card-img { height: 160px; background: #334155; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; padding: 10px; color: #38bdf8; }
+.card-img { height: 200px; background: #334155; display: flex; align-items: center; justify-content: center; position: relative; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; }
+.img-num { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.85); color: #38bdf8; padding: 3px 8px; border-radius: 6px; font-weight: bold; font-size: 13px; border: 1px solid #334155; }
 .card-body { padding: 10px; }
-.card-title { font-weight: bold; margin-bottom: 5px; }
-.card-meta { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+.card-title { font-weight: bold; margin-bottom: 8px; color: #cbd5e1; }
 .btn { width: 100%; padding: 8px; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; }
 .card.added .btn { background: #22c55e; color: #000; }
-.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
 .wa { background: #25D366; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
 </style>
 </head>
@@ -30,54 +30,59 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 
 <div class="header">
     <h1>🎮 كمبيو ستيشن | COMPUSTATlON</h1>
-    <p>اختار ألعابك في السلة وابعت الطلب مرة واحدة على واتساب</p>
+    <p>اختار الجهاز (PS4 أو PS5) وعلم على الألعاب وابعت الطلب على واتساب</p>
 </div>
 
 <div class="filters">
-    <input type="text" id="q" class="search" placeholder="🔍 ابحث عن لعبة..." onkeyup="show()">
+    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة (مثلاً: 15)..." onkeyup="show()">
     <div class="tabs">
-        <button class="active" onclick="setCat('all', this)">الكل</button>
-        <button onclick="setCat('PS4', this)">PS4</button>
-        <button onclick="setCat('PS5', this)">PS5</button>
-        <button onclick="setCat('PC', this)">PC</button>
-        <button onclick="setCat('خدمات', this)">خدمات</button>
+        <button class="active" onclick="switchConsole('ps4', this)">ألعاب PS4</button>
+        <button onclick="switchConsole('ps5', this)">ألعاب PS5</button>
     </div>
 </div>
 
 <div class="grid" id="list"></div>
 
 <div class="bar">
-    <div>السلة: <b id="c">0</b> | المساحة: <b id="s">0</b> GB | الإجمالي: <b id="p">0</b> ج</div>
+    <div>الألعاب المختارة في السلة: <b id="c" style="color:#38bdf8;">0</b></div>
     <button class="wa" onclick="send()">اطلب على واتساب ✅</button>
 </div>
 
 <script>
-var phone = "01016403048";
-var data = [
-    { id: 1, name: "FC 25 (FIFA 25)", cat: "PS4", size: 48, price: 25, img: "images/fifa 23.jpg" },
-    { id: 2, name: "GTA V", cat: "PS4", size: 95, price: 230, img: "images/5.jpg" },
-    { id: 3, name: "PES 2021", cat: "PS4", size: 42, price: 300, img: "images/ get .jpg" },
-    { id: 4, name: "God of War Ragnarök", cat: "PS5", size: 85, price: 100, img: "images/gow.jpg" },
-    { id: 5, name: "Spider-Man 2", cat: "PS5", size: 98, price: 100, img: "images/spiderman2.jpg" },
-    { id: 6, name: "Red Dead Redemption 2", cat: "PC", size: 115, price: 50, img: "images/rdr2.jpg" },
-    { id: 7, name: "تعديل سوفت وير PS4", cat: "خدمات", size: 0, price: 150, img: "images/jb.jpg" }
-];
+// أقصى عدد صور يقرأه الموقع من كل فولدر (تقدر تزوده أو تقلله براحتك)
+var maxPS4 = 5500;
+var maxPS5 = 2500;
+
+var currentConsole = "ps4";
 var cart = [];
-var cat = "all";
+
+function checkImg(imgEl, folder, num) {
+    if (!imgEl.dataset.tried) {
+        imgEl.dataset.tried = "1";
+        imgEl.src = folder + "/" + num + ".ico";
+    } else {
+        imgEl.parentNode.parentNode.style.display = "none";
+    }
+}
 
 function show() {
     var box = document.getElementById("list");
-    var q = document.getElementById("q").value.toLowerCase();
+    var q = document.getElementById("q").value.trim();
+    var limit = (currentConsole === "ps4") ? maxPS4 : maxPS5;
+    var label = currentConsole.toUpperCase();
     var html = "";
-    for (var i = 0; i < data.length; i++) {
-        var item = data[i];
-        if ((cat === "all" || item.cat === cat) && item.name.toLowerCase().indexOf(q) > -1) {
-            var added = cart.indexOf(item.id) > -1;
-            html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(' + item.id + ')">' +
-                '<div class="card-img"><img src="' + item.img + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + item.name + '\'"></div>' +
+
+    for (var i = 1; i <= limit; i++) {
+        if (q === "" || i.toString().indexOf(q) > -1) {
+            var itemKey = currentConsole + "-" + i;
+            var added = cart.indexOf(itemKey) > -1;
+            html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(\'' + itemKey + '\')">' +
+                '<div class="card-img">' +
+                    '<span class="img-num">' + label + ' #' + i + '</span>' +
+                    '<img src="' + currentConsole + '/' + i + '.jpg" loading="lazy" onerror="checkImg(this, \'' + currentConsole + '\', ' + i + ')">' +
+                '</div>' +
                 '<div class="card-body">' +
-                '<div class="card-title">' + item.name + '</div>' +
-                '<div class="card-meta">' + item.cat + ' | ' + item.size + ' GB | <span dir="rtl">' + item.price + ' ج</span></div>' +
+                '<div class="card-title">' + label + ' رقم #' + i + '</div>' +
                 '<button class="btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
                 '</div></div>';
         }
@@ -85,30 +90,19 @@ function show() {
     box.innerHTML = html;
 }
 
-function toggle(id) {
-    var idx = cart.indexOf(id);
-    if (idx > -1) cart.splice(idx, 1);
-    else cart.push(id);
-    update();
+function switchConsole(consoleName, btn) {
+    currentConsole = consoleName;
+    var btns = document.querySelectorAll(".tabs button");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "";
+    btn.className = "active";
     show();
 }
 
-function update() {
-    var s = 0, p = 0;
-    for (var i = 0; i < cart.length; i++) {
-        var item = data.find(function(x) { return x.id === cart[i]; });
-        if (item) { s += item.size; p += item.price; }
-    }
+function toggle(itemKey) {
+    var idx = cart.indexOf(itemKey);
+    if (idx > -1) cart.splice(idx, 1);
+    else cart.push(itemKey);
     document.getElementById("c").innerText = cart.length;
-    document.getElementById("s").innerText = s;
-    document.getElementById("p").innerText = p;
-}
-
-function setCat(c, btn) {
-    cat = c;
-    var b = document.querySelectorAll(".tabs button");
-    for (var i = 0; i < b.length; i++) b[i].className = "";
-    btn.className = "active";
     show();
 }
 
@@ -118,24 +112,16 @@ function send() {
         return;
     }
     var text = "السلام عليكم كمبيو ستيشن، طلباتي هي:\n";
-    var s = 0, p = 0;
-    for (var i = 0; i < cart.length; i++) {
-        var item = data.find(function(x) { return x.id === cart[i]; });
-        if (item) {
-            text += "- " + item.name + " (" + item.cat + ")\n";
-            s += item.size;
-            p += item.price;
-        }
+    var sorted = cart.slice().sort();
+    for (var i = 0; i < sorted.length; i++) {
+        var parts = sorted[i].split("-");
+        text += "- " + parts[0].toUpperCase() + " لعبة رقم #" + parts[1] + "\n";
     }
-    text += "\nالمساحة: " + s + " GB\nالإجمالي: " + p + " جنيه";
+    text += "\nإجمالي عدد الألعاب: " + sorted.length;
     
-    var myPhone = "201016403048";
-   var url = "https://wa.me" + "/201016403048?text=" + encodeURIComponent(text);
-window.location.href = url;
-
+    var url = "https://wa.me" + "/201016403048?text=" + encodeURIComponent(text);
+    window.location.href = url;
 }
-
-
 
 show();
 </script>
