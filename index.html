@@ -124,7 +124,7 @@ function send() {
         }
     }
     text += "\nالمساحة: " + s + " GB\nالإجمالي: " + p + " جنيه";
-    window.open("https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text), "_blank");
+    window.open("https://whatsapp.com" + encodeURIComponent(text), "_blank");
 }
 
 show();
