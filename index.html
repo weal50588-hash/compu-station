@@ -77,7 +77,7 @@ function show() {
                 '<div class="card-img"><img src="' + item.img + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + item.name + '\'"></div>' +
                 '<div class="card-body">' +
                 '<div class="card-title">' + item.name + '</div>' +
-                '<div class="card-meta">' + item.cat + ' | ' + item.size + ' GB | ' + item.price + ' ج</div>' +
+                '<div class="card-meta">' + item.cat + ' | ' + item.size + ' GB | <span dir="rtl">' + item.price + ' ج</span></div>' +
                 '<button class="btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
                 '</div></div>';
         }
