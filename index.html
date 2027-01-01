@@ -130,7 +130,9 @@ function send() {
     text += "\nالمساحة: " + s + " GB\nالإجمالي: " + p + " جنيه";
     
     var myPhone = "010164043048";
-    var url = "https://wa.me" + myPhone + "?text=" + encodeURIComponent(text);
+    var url = "https://wa.me" + "/2010164043048?text=" + encodeURIComponent(text);
+window.location.href = url;
+
     window.location.href = url;
 }
 
