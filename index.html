@@ -1,92 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>كمبيو ستيشن | ألعاب ومنتجات</title>
-<style>
-:root{--bg:#0b0b0e;--panel:#17171c;--red:#e32636;--muted:#b8b8c2;--line:#2a2a32}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{background:#111115;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
-.brand{font-weight:900;font-size:23px}.brand span{color:var(--red)}
-nav{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.hero{padding:48px 0;background:radial-gradient(ellipse at 15% 20%,#4a1018 0,transparent 45%),linear-gradient(120deg,#17171c,#09090b)}
-.hero h1{font-size:clamp(30px,6vw,49px);line-height:1.25;margin:0 0 10px}.hero h1 span{color:var(--red)}
-.hero p{color:var(--muted);margin:0 0 20px}.btn{display:inline-block;background:var(--red);color:white;padding:10px 17px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
-section{padding:30px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
-h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin:3px 0 0}
-.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
-input,select{background:#19191f;color:white;border:1px solid #393943;border-radius:9px;padding:11px;font:inherit;min-width:0}
-input{flex:1;min-width:180px}select{min-width:130px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.cover{height:175px;background:#24242b;display:grid;place-items:center;color:#ff5362;font-size:42px;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-.info{padding:13px}.tag{font-size:11px;color:#ff7a85;background:#3b151b;border-radius:20px;padding:3px 8px}
-.info h3{font-size:16px;margin:9px 0 4px}.price{font-weight:bold;margin:8px 0 11px}.price small{color:var(--muted);font-weight:normal}
-.order{display:block;text-align:center;padding:9px;width:100%;border-radius:8px;background:var(--red);font-weight:bold}
-.empty{display:none;color:var(--muted);padding:25px;text-align:center;border:1px dashed #444;border-radius:12px}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.cover{height:145px}.nav{align-items:flex-start;flex-direction:column}.hero{padding:37px 0}}
-@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.cover{height:120px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كمبيو ستيشن | COMPUSTATlON</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding-bottom: 100px; }
+        
+        /* الهيدر */
+        nav { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+        .logo { font-size: 22px; font-weight: bold; color: #38bdf8; }
+        
+        .hero { text-align: center; padding: 40px 20px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
+        .hero h1 { margin: 0 0 10px; font-size: 30px; color: #fff; }
+        .hero p { color: #94a3b8; margin: 0 0 20px; font-size: 16px; }
+
+        /* البحث والأقسام */
+        .filter-section { max-width: 1200px; margin: 0 auto; padding: 15px; text-align: center; position: sticky; top: 0; background: #0f172a; z-index: 90; }
+        .search-input { width: 100%; max-width: 500px; padding: 12px 20px; border-radius: 30px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; outline: none; margin-bottom: 15px; }
+        .search-input:focus { border-color: #38bdf8; }
+        
+        .categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .cat-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .cat-btn.active, .cat-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+        /* شبكة الألعاب */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; max-width: 1200px; margin: 10px auto; padding: 15px; }
+        .card { background: #1e293b; border-radius: 12px; overflow: hidden; border: 2px solid #334155; transition: 0.2s; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+        .card.in-cart { border-color: #22c55e; background: #142921; }
+        
+        .card img { width: 100%; height: 220px; object-fit: cover; background: #334155; }
+        .card-body { padding: 12px; text-align: center; }
+        .card-title { font-weight: bold; font-size: 15px; margin-bottom: 6px; color: #fff; }
+        .card-info { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+        .card-btn { width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; background: #0284c7; color: #fff; transition: 0.2s; }
+        .card.in-cart .card-btn { background: #22c55e; color: #052e16; }
+
+        /* شريط السلة السفلي */
+        .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; z-index: 1000; box-shadow: 0 -4px 15px rgba(0,0,0,0.4); }
+        .cart-summary { font-size: 15px; font-weight: bold; }
+        .cart-summary span { color: #38bdf8; margin: 0 4px; }
+        .cart-actions { display: flex; gap: 10px; }
+        .clear-btn { background: #ef4444; color: #fff; border: none; padding: 10px 15px; border-radius: 25px; cursor: pointer; font-weight: bold; }
+        .wa-btn { background: #25D366; color: #fff; border: none; padding: 10px 22px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+        .wa-btn:hover { background: #1ebe5d; }
+    </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#">كمبيو <span>ستيشن</span></a>
-  <nav><a href="#games">الألعاب</a><a href="#about">عن المتجر</a><a href="#contact">تواصل معنا</a></nav>
-</div></header>
-<main>
-<section class="hero"><div class="wrap">
-  <h1>كل ألعابك المفضلة<br><span>في كمبيو ستيشن</span></h1>
-  <p>تصفح الألعاب والمنتجات، واختار اللي يناسبك واطلبه مباشرة على واتساب.</p>
-  <a class="btn" href="#games">تصفح المنتجات</a>
-</div></section>
-<section id="games"><div class="wrap">
-  <div class="head"><div><h2>المنتجات والألعاب</h2><p class="sub">اختار المنتج واضغط اطلب على واتساب</p></div></div>
-  <div class="tools">
-    <input id="search" type="search" placeholder="ابحث عن لعبة أو منتج..." aria-label="بحث">
-    <select id="category" aria-label="القسم">
-      <option value="الكل">كل الأقسام</option><option>PS4</option><option>PS5</option><option>PC</option><option>إكسسوارات</option><option>خدمات</option>
-    </select>
-  </div>
-  <div class="grid" id="products"></div>
-  <div class="empty" id="empty">مفيش منتجات مطابقة للبحث.</div>
-</div></section>
-<section id="about"><div class="wrap"><h2>كمبيو ستيشن</h2><p class="sub">متجر لعرض الألعاب والمنتجات واستقبال طلباتكم مباشرة.</p></div></section>
-<section id="contact"><div class="wrap"><h2>تواصل معنا</h2><p class="sub">للاستفسار والطلبات، اضغط على زر الطلب بجانب المنتج.</p></div></section>
-</main>
-<footer><div class="wrap">© <span id="year"></span> كمبيو ستيشن — جميع الحقوق محفوظة</div></footer>
+
+<nav>
+    <div class="logo">🎮 كمبيو ستيشن | COMPUSTATlON</div>
+</nav>
+
+<div class="hero">
+    <h1>كل ألعابك المفضلة في كمبيو ستيشن</h1>
+    <p>علّم على كل الألعاب والمنتجات اللي عايزها في السلة، وابعتها مرة واحدة على واتساب</p>
+</div>
+
+<div class="filter-section">
+    <input type="text" id="searchBox" class="search-input" placeholder="🔍 ابحث عن لعبة أو منتج..." onkeyup="renderItems()">
+    <div class="categories">
+        <button class="cat-btn active" onclick="setCategory('all', this)">كل الأقسام</button>
+        <button class="cat-btn" onclick="setCategory('PS4', this)">PS4</button>
+        <button class="cat-btn" onclick="setCategory('PS5', this)">PS5</button>
+        <button class="cat-btn" onclick="setCategory('PC', this)">PC</button>
+        <button class="cat-btn" onclick="setCategory('إكسسوارات', this)">إكسسوارات</button>
+        <button class="cat-btn" onclick="setCategory('خدمات', this)">خدمات</button>
+    </div>
+</div>
+
+<div class="grid" id="itemsGrid"></div>
+
+<div class="cart-bar">
+    <div class="cart-summary">
+        🛒 السلة: <span id="count">0</span> طلبات | 
+        💾 المساحة: <span id="size">0</span> GB | 
+        💰 الإجمالي: <span id="price">0</span> ج
+    </div>
+    <div class="cart-actions">
+        <button class="clear-btn" onclick="clearCart()">مسح السلة 🗑</button>
+        <button class="wa-btn" onclick="checkoutWhatsApp()">اطلب السلة على واتساب ✅</button>
+    </div>
+</div>
+
 <script>
-// غيّر الرقم التالي إلى رقم واتسابك مع كود مصر، بدون + أو مسافات.
-const WHATSAPP_NUMBER = "201016403048";
+    const phone = "2010164043048";
 
-// لإضافة منتج: انسخ سطراً من المنتجات وعدّل الاسم والقسم والسعر ورابط الصورة.
-const products = [
-  {name:"cell PS4",category:"PS4",price:"السعر عند الطلب",image1:"",description:"اكتب وصفاً قصيراً للعبة"},
-  {name:"dog PS4",category:"PS4",price:"السعر عند الطلب",image2:"",description:"اكتب وصفاً قصيراً للعبة"},
-  {name:"اسم لعبة تجريبية PS4",category:"PS4",price:"السعر عند الطلب",image3:"",description:"اكتب وصفاً قصيراً للعبة"},
-  {name:"اسم لعبة تجريبية PS5",category:"PS5",price:"السعر عند الطلب",image:"",description:"اكتب وصفاً قصيراً للعبة"},
-  {name:"اسم لعبة تجريبية PC",category:"PC",price:"السعر عند الطلب",image:"",description:"اكتب وصفاً قصيراً للعبة"},
-  {name:"إكسسوار تجريبي",category:"إكسسوارات",price:"السعر عند الطلب",image:"",description:"اكتب وصفاً قصيراً للمنتج"}
-];
+    // قائمة الألعاب والمنتجات (تقدر تعدل أو تزود هنا)
+    const products = [
+        { id: 1, name: "FC 25 (FIFA 25)", cat: "PS4", size: 48, price: 30, img: "images/fc25.jpg" },
+        { id: 2, name: "GTA V", cat: "PS4", size: 95, price: 50, img: "images/gtav.jpg" },
+        { id: 3, name: "PES 2021 (تحديث الانتقالات)", cat: "PS4", size: 42, price: 30, img: "images/pes21.jpg" },
+        { id: 4, name: "God of War Ragnarök", cat: "PS5", size: 85, price: 100, img: "images/gow.jpg" },
+        { id: 5, name: "Marvel's Spider-Man 2", cat: "PS5", size: 98, price: 100, img: "images/spiderman2.jpg" },
+        { id: 6, name: "Red Dead Redemption 2", cat: "PC", size: 115, price: 50, img: "images/rdr2.jpg" },
+        { id: 7, name: "Cyberpunk 2077", cat: "PC", size: 70, price: 40, img: "images/cyberpunk.jpg" },
+        { id: 8, name: "دراع PS4 أصلي / هاي كوبي", cat: "إكسسوارات", size: 0, price: 450, img: "images/ds4.jpg" },
+        { id: 9, name: "تعديل سوفت وير PS4", cat: "خدمات", size: 0, price: 150, img: "images/jailbreak.jpg" }
+    ];
 
-const grid=document.getElementById("products"), search=document.getElementById("search"), category=document.getElementById("category");
-function render(){
-  const q=search.value.trim().toLowerCase(), c=category.value;
-  const shown=products.filter(p=>(c==="الكل"||p.category===c)&&(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q)));
-  grid.innerHTML=shown.map(p=>{
-    const message=`السلام عليكم، عايز أطلب: ${p.name} (${p.category}) من كمبيو ستيشن.`;
-    const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    return `<article class="card"><div class="cover">${p.image?`<img src="${p.image}" alt="${p.name}">`:"🎮"}</div><div class="info"><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="price">${p.price}</div><a class="order" href="${url}" target="_blank" rel="noopener">اطلب على واتساب</a></div></article>`;
-  }).join("");
-  document.getElementById("empty").style.display=shown.length?"none":"block";
-}
-search.addEventListener("input",render);category.addEventListener("change",render);
-document.getElementById("year").textContent=new Date().getFullYear();render();
+    let cart = [];
+    let activeCat = 'all';
+
+    function renderItems() {
+        const grid = document.getElementById('itemsGrid');
+        const query = document.getElementById('searchBox').value.toLowerCase();
+        grid.innerHTML = '';
+
+        const filtered = products.filter(p => {
+            const matchCat = activeCat === 'all' || p.cat === activeCat;
+            const matchQuery = p.name.toLowerCase().includes(query);
+            return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">مفيش منتجات مطابقة للبحث.</p>';
+            return;
+        }
+
+        filtered.forEach(item => {
+            const added = cart.some(c => c.id === item.id);
+            const sizeText = item.size > 0 ? `${item.size} GB | ` : '';
+            const card = document.createElement('div');
+            card.className = `card ${added ? 'in-cart' : ''}`;
+            card.onclick = () => toggleItem(item.id);
+            card.innerHTML = `
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co{encodeURIComponent(item.name)}'">
+                <div class="card-body">
+                    <div class="card-title">${item.name}</div>
+                    <div class="card-info">${item.cat} | ${sizeText}${item.price} ج</div>
+                    <button class="card-btn">${added ? 'في السلة ✔' : '+ أضف للسلة'}</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function toggleItem(id) {
+        const idx = cart.findIndex(c => c.id === id);
+        if (idx > -1) {
+            cart.splice(idx, 1);
+        } else {
+            cart.push(products.find(p => p.id === id));
+        }
+        updateBar();
+        renderItems();
+    }
+
+    function clearCart() {
+        cart = [];
+        updateBar();
+        renderItems();
+    }
+
+    function updateBar() {
+        document.getElementById('count').innerText = cart.length;
+        document.getElementById('size').innerText = cart.reduce((sum, i) => sum + i.size, 0);
+        document.getElementById('price').innerText = cart.reduce((sum, i) => sum + i.price, 0);
+    }
+
+    function setCategory(cat, btn) {
+        activeCat = cat;
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItems();
+    }
+
+    function checkoutWhatsApp() {
+        if (cart.length === 0) {
+            alert("السلة فاضية! اختر لعبة أو منتج الأول.");
+            return;
+        }
+        let msg = "السلام عليكم كمبيو ستيشن، دي طلباتي من الموقع:\n\n";
+        cart.forEach((item, index) => {
+            const s = item.size > 0 ? ` (${item.size}GB)` : '';
+            msg += `${index + 1}. ${item.name} [${item.cat}]${s} - ${item.price}ج\n`;
+        });
+        const totalSize = cart.reduce((sum, i) => sum + i.size, 0);
+        const totalPrice = cart.reduce((sum, i) => sum + i.price, 0);
+
+        if (totalSize > 0) msg += `\n💾 إجمالي المساحة: ${totalSize} GB`;
+        msg += `\n💰 الإجمالي: ${totalPrice} جنيه`;
+
+        window.open(`https://wa.me{phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderItems();
 </script>
-</body></html>
+
+</body>
+</html>
