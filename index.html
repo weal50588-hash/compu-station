@@ -1,206 +1,133 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كمبيو ستيشن | COMPUSTATlON</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: Tahoma, Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding-bottom: 100px; }
-        
-        nav { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-        .logo { font-size: 22px; font-weight: bold; color: #38bdf8; }
-        
-        .hero { text-align: center; padding: 30px 20px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
-        .hero h1 { margin: 0 0 10px; font-size: 28px; color: #fff; }
-        .hero p { color: #94a3b8; margin: 0; font-size: 15px; }
-
-        .filter-section { max-width: 1200px; margin: 0 auto; padding: 15px; text-align: center; position: sticky; top: 0; background: #0f172a; z-index: 90; }
-        .search-input { width: 100%; max-width: 500px; padding: 12px 20px; border-radius: 30px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; outline: none; margin-bottom: 15px; }
-        .search-input:focus { border-color: #38bdf8; }
-        
-        .categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-        .cat-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; }
-        .cat-btn.active, .cat-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; max-width: 1200px; margin: 10px auto; padding: 15px; }
-        .card { background: #1e293b; border-radius: 12px; overflow: hidden; border: 2px solid #334155; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
-        .card.in-cart { border-color: #22c55e; background: #142921; }
-        
-        .card img { width: 100%; height: 220px; object-fit: cover; background: #334155; }
-        .card-body { padding: 12px; text-align: center; }
-        .card-title { font-weight: bold; font-size: 15px; margin-bottom: 6px; color: #fff; }
-        .card-info { font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
-        .card-btn { width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; background: #0284c7; color: #fff; }
-        .card.in-cart .card-btn { background: #22c55e; color: #052e16; }
-
-        .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; z-index: 1000; }
-        .cart-summary { font-size: 15px; font-weight: bold; }
-        .cart-summary span { color: #38bdf8; margin: 0 4px; }
-        .cart-actions { display: flex; gap: 10px; }
-        .clear-btn { background: #ef4444; color: #fff; border: none; padding: 10px 15px; border-radius: 25px; cursor: pointer; font-weight: bold; }
-        .wa-btn { background: #25D366; color: #fff; border: none; padding: 10px 22px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كمبيو ستيشن | COMPUSTATlON</title>
+<style>
+body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding-bottom: 90px; }
+.header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #0284c7; }
+.header h1 { margin: 0; color: #38bdf8; }
+.filters { text-align: center; padding: 15px; background: #0f172a; position: sticky; top: 0; }
+.search { width: 90%; max-width: 450px; padding: 10px 15px; border-radius: 20px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; margin-bottom: 10px; }
+.tabs button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 15px; margin: 3px; border-radius: 15px; cursor: pointer; font-weight: bold; }
+.tabs button.active { background: #0284c7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: auto; padding: 15px; }
+.card { background: #1e293b; border: 2px solid #334155; border-radius: 10px; overflow: hidden; text-align: center; cursor: pointer; }
+.card.added { border-color: #22c55e; background: #142921; }
+.card-img { height: 160px; background: #334155; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; padding: 10px; color: #38bdf8; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: 10px; }
+.card-title { font-weight: bold; margin-bottom: 5px; }
+.card-meta { font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
+.btn { width: 100%; padding: 8px; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; }
+.card.added .btn { background: #22c55e; color: #000; }
+.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.wa { background: #25D366; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
+</style>
 </head>
 <body>
 
-<nav>
-    <div class="logo">🎮 كمبيو ستيشن | COMPUSTATlON</div>
-</nav>
-
-<div class="hero">
-    <h1>كل ألعابك المفضلة في كمبيو ستيشن</h1>
-    <p>علّم على كل الألعاب والمنتجات اللي عايزها في السلة، وابعتها مرة واحدة على واتساب</p>
+<div class="header">
+    <h1>🎮 كمبيو ستيشن | COMPUSTATlON</h1>
+    <p>اختار ألعابك في السلة وابعت الطلب مرة واحدة على واتساب</p>
 </div>
 
-<div class="filter-section">
-    <input type="text" id="searchBox" class="search-input" placeholder="🔍 ابحث عن لعبة أو منتج..." onkeyup="renderItems()">
-    <div class="categories">
-        <button class="cat-btn active" onclick="setCategory('all', this)">كل الأقسام</button>
-        <button class="cat-btn" onclick="setCategory('PS4', this)">PS4</button>
-        <button class="cat-btn" onclick="setCategory('PS5', this)">PS5</button>
-        <button class="cat-btn" onclick="setCategory('PC', this)">PC</button>
-        <button class="cat-btn" onclick="setCategory('إكسسوارات', this)">إكسسوارات</button>
-        <button class="cat-btn" onclick="setCategory('خدمات', this)">خدمات</button>
+<div class="filters">
+    <input type="text" id="q" class="search" placeholder="🔍 ابحث عن لعبة..." onkeyup="show()">
+    <div class="tabs">
+        <button class="active" onclick="setCat('all', this)">الكل</button>
+        <button onclick="setCat('PS4', this)">PS4</button>
+        <button onclick="setCat('PS5', this)">PS5</button>
+        <button onclick="setCat('PC', this)">PC</button>
+        <button onclick="setCat('خدمات', this)">خدمات</button>
     </div>
 </div>
 
-<div class="grid" id="itemsGrid"></div>
+<div class="grid" id="list"></div>
 
-<div class="cart-bar">
-    <div class="cart-summary">
-        🛒 السلة: <span id="count">0</span> طلبات | 
-        💾 المساحة: <span id="size">0</span> GB | 
-        💰 الإجمالي: <span id="price">0</span> ج
-    </div>
-    <div class="cart-actions">
-        <button class="clear-btn" onclick="clearCart()">مسح السلة 🗑</button>
-        <button class="wa-btn" onclick="checkoutWhatsApp()">اطلب السلة على واتساب ✅</button>
-    </div>
+<div class="bar">
+    <div>السلة: <b id="c">0</b> | المساحة: <b id="s">0</b> GB | الإجمالي: <b id="p">0</b> ج</div>
+    <button class="wa" onclick="send()">اطلب على واتساب ✅</button>
 </div>
 
 <script>
-    var phone = "2010164043048";
+var phone = "2010164043048";
+var data = [
+    { id: 1, name: "FC 25 (FIFA 25)", cat: "PS4", size: 48, price: 30, img: "images/fc25.jpg" },
+    { id: 2, name: "GTA V", cat: "PS4", size: 95, price: 50, img: "images/gtav.jpg" },
+    { id: 3, name: "PES 2021", cat: "PS4", size: 42, price: 30, img: "images/pes21.jpg" },
+    { id: 4, name: "God of War Ragnarök", cat: "PS5", size: 85, price: 100, img: "images/gow.jpg" },
+    { id: 5, name: "Spider-Man 2", cat: "PS5", size: 98, price: 100, img: "images/spiderman2.jpg" },
+    { id: 6, name: "Red Dead Redemption 2", cat: "PC", size: 115, price: 50, img: "images/rdr2.jpg" },
+    { id: 7, name: "تعديل سوفت وير PS4", cat: "خدمات", size: 0, price: 150, img: "images/jb.jpg" }
+];
+var cart = [];
+var cat = "all";
 
-    var products = [
-        { id: 1, name: "FC 25 (FIFA 25)", cat: "PS4", size: 48, price: 30, img: "images/fc25.jpg" },
-        { id: 2, name: "GTA V", cat: "PS4", size: 95, price: 50, img: "images/gtav.jpg" },
-        { id: 3, name: "PES 2021", cat: "PS4", size: 42, price: 30, img: "images/pes21.jpg" },
-        { id: 4, name: "God of War Ragnarök", cat: "PS5", size: 85, price: 100, img: "images/gow.jpg" },
-        { id: 5, name: "Marvel's Spider-Man 2", cat: "PS5", size: 98, price: 100, img: "images/spiderman2.jpg" },
-        { id: 6, name: "Red Dead Redemption 2", cat: "PC", size: 115, price: 50, img: "images/rdr2.jpg" },
-        { id: 7, name: "Cyberpunk 2077", cat: "PC", size: 70, price: 40, img: "images/cyberpunk.jpg" },
-        { id: 8, name: "دراع PS4 أصلي / هاي كوبي", cat: "إكسسوارات", size: 0, price: 450, img: "images/ds4.jpg" },
-        { id: 9, name: "تعديل سوفت وير PS4", cat: "خدمات", size: 0, price: 150, img: "images/jailbreak.jpg" }
-    ];
-
-    var cart = [];
-    var activeCat = 'all';
-
-    function renderItems() {
-        var grid = document.getElementById('itemsGrid');
-        var query = document.getElementById('searchBox').value.toLowerCase();
-        grid.innerHTML = '';
-
-        var filtered = products.filter(function(p) {
-            var matchCat = activeCat === 'all' || p.cat === activeCat;
-            var matchQuery = p.name.toLowerCase().indexOf(query) > -1;
-            return matchCat && matchQuery;
-        });
-
-        if (filtered.length === 0) {
-            grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #94a3b8;">مفيش منتجات مطابقة للبحث.</p>';
-            return;
-        }
-
-        filtered.forEach(function(item) {
-            var added = cart.some(function(c) { return c.id === item.id; });
-            var sizeText = item.size > 0 ? item.size + ' GB | ' : '';
-            var fallbackImg = 'https://placehold.co' + encodeURIComponent(item.name);
-            
-            var card = document.createElement('div');
-            card.className = 'card' + (added ? ' in-cart' : '');
-            card.onclick = function() { toggleItem(item.id); };
-            
-            card.innerHTML = 
-                '<img src="' + item.img + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\'">' +
+function show() {
+    var box = document.getElementById("list");
+    var q = document.getElementById("q").value.toLowerCase();
+    var html = "";
+    for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        if ((cat === "all" || item.cat === cat) && item.name.toLowerCase().indexOf(q) > -1) {
+            var added = cart.indexOf(item.id) > -1;
+            html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(' + item.id + ')">' +
+                '<div class="card-img"><img src="' + item.img + '" onerror="this.style.display=\'none\';this.parentNode.innerText=\'' + item.name + '\'"></div>' +
                 '<div class="card-body">' +
-                    '<div class="card-title">' + item.name + '</div>' +
-                    '<div class="card-info">' + item.cat + ' | ' + sizeText + item.price + ' ج</div>' +
-                    '<button class="card-btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
-                '</div>';
-            grid.appendChild(card);
-        });
-    }
-
-    function toggleItem(id) {
-        var idx = cart.findIndex(function(c) { return c.id === id; });
-        if (idx > -1) {
-            cart.splice(idx, 1);
-        } else {
-            var found = products.find(function(p) { return p.id === id; });
-            if (found) cart.push(found);
+                '<div class="card-title">' + item.name + '</div>' +
+                '<div class="card-meta">' + item.cat + ' | ' + item.size + ' GB | ' + item.price + ' ج</div>' +
+                '<button class="btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
+                '</div></div>';
         }
-        updateBar();
-        renderItems();
     }
+    box.innerHTML = html;
+}
 
-    function clearCart() {
-        cart = [];
-        updateBar();
-        renderItems();
+function toggle(id) {
+    var idx = cart.indexOf(id);
+    if (idx > -1) cart.splice(idx, 1);
+    else cart.push(id);
+    update();
+    show();
+}
+
+function update() {
+    var s = 0, p = 0;
+    for (var i = 0; i < cart.length; i++) {
+        var item = data.find(function(x) { return x.id === cart[i]; });
+        if (item) { s += item.size; p += item.price; }
     }
+    document.getElementById("c").innerText = cart.length;
+    document.getElementById("s").innerText = s;
+    document.getElementById("p").innerText = p;
+}
 
-    function updateBar() {
-        document.getElementById('count').innerText = cart.length;
-        var totalSize = 0;
-        var totalPrice = 0;
-        for (var i = 0; i < cart.length; i++) {
-            totalSize += cart[i].size;
-            totalPrice += cart[i].price;
+function setCat(c, btn) {
+    cat = c;
+    var b = document.querySelectorAll(".tabs button");
+    for (var i = 0; i < b.length; i++) b[i].className = "";
+    btn.className = "active";
+    show();
+}
+
+function send() {
+    if (cart.length === 0) { alert("اختر لعبة واحدة على الأقل!"); return; }
+    var text = "السلام عليكم كمبيو ستيشن، طلباتي هي:\n";
+    var s = 0, p = 0;
+    for (var i = 0; i < cart.length; i++) {
+        var item = data.find(function(x) { return x.id === cart[i]; });
+        if (item) {
+            text += "- " + item.name + " (" + item.cat + ")\n";
+            s += item.size; p += item.price;
         }
-        document.getElementById('size').innerText = totalSize;
-        document.getElementById('price').innerText = totalPrice;
     }
+    text += "\nالمساحة: " + s + " GB\nالإجمالي: " + p + " جنيه";
+    window.open("https://whatsapp.com" + phone + "&text=" + encodeURIComponent(text), "_blank");
+}
 
-    function setCategory(cat, btn) {
-        activeCat = cat;
-        var btns = document.querySelectorAll('.cat-btn');
-        for (var i = 0; i < btns.length; i++) {
-            btns[i].classList.remove('active');
-        }
-        btn.classList.add('active');
-        renderItems();
-    }
-
-    function checkoutWhatsApp() {
-        if (cart.length === 0) {
-            alert("السلة فاضية! اختر لعبة أو منتج الأول.");
-            return;
-        }
-        var msg = "السلام عليكم كمبيو ستيشن، دي طلباتي من الموقع:\n\n";
-        var totalSize = 0;
-        var totalPrice = 0;
-
-        for (var i = 0; i < cart.length; i++) {
-            var item = cart[i];
-            var s = item.size > 0 ? " (" + item.size + "GB)" : "";
-            msg += (i + 1) + ". " + item.name + " [" + item.cat + "]" + s + " - " + item.price + "ج\n";
-            totalSize += item.size;
-            totalPrice += item.price;
-        }
-
-        if (totalSize > 0) {
-            msg += "\n💾 إجمالي المساحة: " + totalSize + " GB";
-        }
-        msg += "\n💰 الإجمالي: " + totalPrice + " جنيه";
-
-        var waUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
-        window.open(waUrl, '_blank');
-    }
-
-    renderItems();
+show();
 </script>
-
 </body>
 </html>
