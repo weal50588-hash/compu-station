@@ -24,6 +24,7 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 .card.added .btn { background: #22c55e; color: #000; }
 .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
 .wa { background: #25D366; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.status { text-align: center; padding: 30px; color: #94a3b8; grid-column: 1 / -1; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -34,14 +35,16 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <div class="filters">
-    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة (مثلاً: 15)..." onkeyup="show()">
+    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة (مثلاً: 15)..." onkeyup="renderList()">
     <div class="tabs">
         <button class="active" onclick="switchConsole('ps4', this)">ألعاب PS4</button>
         <button onclick="switchConsole('ps5', this)">ألعاب PS5</button>
     </div>
 </div>
 
-<div class="grid" id="list"></div>
+<div class="grid" id="list">
+    <div class="status">جاري تحميل الصور... ⏳</div>
+</div>
 
 <div class="bar">
     <div>الألعاب المختارة في السلة: <b id="c" style="color:#38bdf8;">0</b></div>
@@ -49,45 +52,80 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <script>
-// أقصى عدد صور يقرأه الموقع من كل فولدر (تقدر تزوده أو تقلله براحتك)
-var maxPS4 = 700;
-var maxPS5 = 200;
+// بيانات مستودع GitHub الخاص بك لقراءة الصور الموجودة فعلاً بدون عد على الفاضي
+var githubUser = "weal50588-hash";
+var githubRepo = "compu-station";
 
 var currentConsole = "ps4";
+var loadedImages = { ps4: [], ps5: [] };
 var cart = [];
 
-function checkImg(imgEl, folder, num) {
-    if (!imgEl.dataset.tried) {
-        imgEl.dataset.tried = "1";
-        imgEl.src = folder + "/" + num + ".ico";
-    } else {
-        imgEl.parentNode.parentNode.style.display = "none";
+// دالة تجلب قائمة الصور الموجودة فعلاً داخل الفولدر من GitHub مباشرة
+function loadFolder(folder) {
+    var box = document.getElementById("list");
+    if (loadedImages[folder].length > 0) {
+        renderList();
+        return;
     }
+    box.innerHTML = '<div class="status">جاري تحميل صور ' + folder.toUpperCase() + '... ⏳</div>';
+    
+    var apiUrl = "https://github.com" + githubUser + "/" + githubRepo + "/contents/" + folder;
+    fetch(apiUrl)
+        .then(function(res) { return res.json(); })
+        .then(function(files) {
+            if (!Array.isArray(files)) {
+                box.innerHTML = '<div class="status">لا توجد صور مرفوعة في قسم ' + folder.toUpperCase() + ' حالياً.</div>';
+                return;
+            }
+            var validImgs = [];
+            for (var i = 0; i < files.length; i++) {
+                var name = files[i].name;
+                // فلترة ملفات الصور فقط واستخراج الرقم منها
+                if (/\.(jpg|jpeg|png|ico|webp)$/i.test(name)) {
+                    var numMatch = name.match(/\d+/);
+                    var num = numMatch ? parseInt(numMatch[0], 10) : (i + 1);
+                    validImgs.push({ num: num, file: name, url: folder + "/" + name });
+                }
+            }
+            // ترتيب الصور تصاعدياً حسب الرقم
+            validImgs.sort(function(a, b) { return a.num - b.num; });
+            loadedImages[folder] = validImgs;
+            renderList();
+        })
+        .catch(function() {
+            box.innerHTML = '<div class="status">حدث خطأ في تحميل الصور، تأكد من الاتصال بالإنترنت.</div>';
+        });
 }
 
-function show() {
+function renderList() {
     var box = document.getElementById("list");
     var q = document.getElementById("q").value.trim();
-    var limit = (currentConsole === "ps4") ? maxPS4 : maxPS5;
+    var items = loadedImages[currentConsole];
     var label = currentConsole.toUpperCase();
-    var html = "";
+    
+    if (items.length === 0) {
+        box.innerHTML = '<div class="status">لا توجد صور في هذا القسم حالياً.</div>';
+        return;
+    }
 
-    for (var i = 1; i <= limit; i++) {
-        if (q === "" || i.toString().indexOf(q) > -1) {
-            var itemKey = currentConsole + "-" + i;
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        if (q === "" || item.num.toString().indexOf(q) > -1) {
+            var itemKey = currentConsole + "-" + item.num;
             var added = cart.indexOf(itemKey) > -1;
             html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(\'' + itemKey + '\')">' +
                 '<div class="card-img">' +
-                    '<span class="img-num">' + label + ' #' + i + '</span>' +
-                    '<img src="' + currentConsole + '/' + i + '.jpg" loading="lazy" onerror="checkImg(this, \'' + currentConsole + '\', ' + i + ')">' +
+                    '<span class="img-num">' + label + ' #' + item.num + '</span>' +
+                    '<img src="' + item.url + '" loading="lazy">' +
                 '</div>' +
                 '<div class="card-body">' +
-                '<div class="card-title">' + label + ' رقم #' + i + '</div>' +
+                '<div class="card-title">' + label + ' رقم #' + item.num + '</div>' +
                 '<button class="btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
                 '</div></div>';
         }
     }
-    box.innerHTML = html;
+    box.innerHTML = html || '<div class="status">لا توجد لعبة بهذا الرقم.</div>';
 }
 
 function switchConsole(consoleName, btn) {
@@ -95,7 +133,7 @@ function switchConsole(consoleName, btn) {
     var btns = document.querySelectorAll(".tabs button");
     for (var i = 0; i < btns.length; i++) btns[i].className = "";
     btn.className = "active";
-    show();
+    loadFolder(consoleName);
 }
 
 function toggle(itemKey) {
@@ -103,7 +141,7 @@ function toggle(itemKey) {
     if (idx > -1) cart.splice(idx, 1);
     else cart.push(itemKey);
     document.getElementById("c").innerText = cart.length;
-    show();
+    renderList();
 }
 
 function send() {
@@ -123,7 +161,8 @@ function send() {
     window.location.href = url;
 }
 
-show();
+// تحميل قسم PS4 تلقائياً عند فتح الصفحة
+loadFolder("ps4");
 </script>
 </body>
 </html>
