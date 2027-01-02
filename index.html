@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كمبيو ستيشن | COMPUSTATlON</title>
 <style>
-body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding-bottom: 90px; }
+body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding-bottom: 95px; }
 .header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #0284c7; }
 .header h1 { margin: 0; color: #38bdf8; }
 .filters { text-align: center; padding: 15px; background: #0f172a; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #1e293b; }
@@ -13,16 +13,19 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 .tabs button { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 25px; margin: 0 5px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 16px; }
 .tabs button.active { background: #0284c7; border-color: #38bdf8; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: auto; padding: 15px; }
-.card { background: #1e293b; border: 2px solid #334155; border-radius: 10px; overflow: hidden; text-align: center; cursor: pointer; }
+.card { background: #1e293b; border: 2px solid #334155; border-radius: 10px; overflow: hidden; text-align: center; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
 .card.added { border-color: #22c55e; background: #142921; }
 .card-img { height: 200px; background: #334155; display: flex; align-items: center; justify-content: center; position: relative; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; }
 .img-num { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.85); color: #38bdf8; padding: 3px 8px; border-radius: 6px; font-weight: bold; font-size: 13px; border: 1px solid #334155; }
 .card-body { padding: 10px; }
-.card-title { font-weight: bold; margin-bottom: 8px; color: #cbd5e1; }
+.card-title { font-weight: bold; margin-bottom: 6px; color: #fff; font-size: 14px; }
+.card-meta { font-size: 13px; color: #38bdf8; margin-bottom: 8px; font-weight: bold; direction: rtl; unicode-bidi: embed; }
 .btn { width: 100%; padding: 8px; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; }
 .card.added .btn { background: #22c55e; color: #000; }
-.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+.bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 2px solid #0284c7; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; z-index: 100; }
+.bar-info { font-size: 14px; }
+.bar-info b { color: #38bdf8; }
 .wa { background: #25D366; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 15px; }
 .status { text-align: center; padding: 30px; color: #94a3b8; grid-column: 1 / -1; font-size: 16px; }
 </style>
@@ -35,7 +38,7 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <div class="filters">
-    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة (مثلاً: 15)..." onkeyup="renderList()">
+    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة أو اسم اللعبة..." onkeyup="renderList()">
     <div class="tabs">
         <button class="active" onclick="switchConsole('ps4', this)">ألعاب PS4</button>
         <button onclick="switchConsole('ps5', this)">ألعاب PS5</button>
@@ -47,13 +50,28 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <div class="bar">
-    <div>الألعاب المختارة في السلة: <b id="c" style="color:#38bdf8;">0</b></div>
+    <div class="bar-info">
+        السلة: <b id="c">0</b> ألعاب
+        <span id="ps5Summary" style="display:none;"> | مساحة PS5: <b id="s">0</b> GB | سعر PS5: <b id="p">0</b> ج</span>
+    </div>
     <button class="wa" onclick="send()">اطلب على واتساب ✅</button>
 </div>
 
 <script>
 var githubUser = "weal50588-hash";
 var githubRepo = "compu-station";
+
+// هنا تكتب اسم وحجم وسعر كل لعبة PS5 حسب رقم صورتها
+var ps5Details = {
+    1: { name: "God of War Ragnarök", size: 85, price: 100 },
+    2: { name: "Marvel's Spider-Man 2", size: 98, price: 100 },
+    3: { name: "FC 25 (FIFA 25)", size: 55, price: 80 },
+    4: { name: "GTA V PS5", size: 110, price: 120 },
+    5: { name: "Tekken 8", size: 80, price: 100 }
+};
+
+// البيانات الافتراضية لأي صورة PS5 لسه مكتبتش بياناتها فوق
+var defaultPS5 = { name: "", size: 70, price: 100 };
 
 var currentConsole = "ps4";
 var loadedImages = { ps4: [], ps5: [] };
@@ -67,7 +85,6 @@ function loadFolder(folder) {
     }
     box.innerHTML = '<div class="status">جاري تحميل صور ' + folder.toUpperCase() + '... ⏳</div>';
     
-    // تجميع رابط الـ API بطريقة تمنع حذفه أثناء النسخ
     var p1 = "https://";
     var p2 = "api." + "github.com";
     var p3 = "/repos/" + githubUser + "/" + githubRepo + "/contents/" + folder;
@@ -97,9 +114,13 @@ function loadFolder(folder) {
         });
 }
 
+function getPS5Info(num) {
+    return ps5Details[num] ? ps5Details[num] : defaultPS5;
+}
+
 function renderList() {
     var box = document.getElementById("list");
-    var q = document.getElementById("q").value.trim();
+    var q = document.getElementById("q").value.trim().toLowerCase();
     var items = loadedImages[currentConsole];
     var label = currentConsole.toUpperCase();
     
@@ -111,21 +132,34 @@ function renderList() {
     var html = "";
     for (var i = 0; i < items.length; i++) {
         var item = items[i];
-        if (q === "" || item.num.toString().indexOf(q) > -1) {
+        var info = (currentConsole === "ps5") ? getPS5Info(item.num) : null;
+        var titleText = (info && info.name) ? info.name : (label + " رقم #" + item.num);
+        
+        var matchNum = item.num.toString().indexOf(q) > -1;
+        var matchName = titleText.toLowerCase().indexOf(q) > -1;
+
+        if (q === "" || matchNum || matchName) {
             var itemKey = currentConsole + "-" + item.num;
             var added = cart.indexOf(itemKey) > -1;
+            
+            var metaHtml = "";
+            if (currentConsole === "ps5") {
+                metaHtml = '<div class="card-meta">' + info.size + ' GB | ' + info.price + ' ج</div>';
+            }
+
             html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(\'' + itemKey + '\')">' +
                 '<div class="card-img">' +
                     '<span class="img-num">' + label + ' #' + item.num + '</span>' +
                     '<img src="' + item.url + '" loading="lazy">' +
                 '</div>' +
                 '<div class="card-body">' +
-                '<div class="card-title">' + label + ' رقم #' + item.num + '</div>' +
+                '<div class="card-title">' + titleText + '</div>' +
+                metaHtml +
                 '<button class="btn">' + (added ? 'في السلة ✔' : '+ أضف للسلة') + '</button>' +
                 '</div></div>';
         }
     }
-    box.innerHTML = html || '<div class="status">لا توجد لعبة بهذا الرقم.</div>';
+    box.innerHTML = html || '<div class="status">لا توجد لعبة مطابقة للبحث.</div>';
 }
 
 function switchConsole(consoleName, btn) {
@@ -140,8 +174,34 @@ function toggle(itemKey) {
     var idx = cart.indexOf(itemKey);
     if (idx > -1) cart.splice(idx, 1);
     else cart.push(itemKey);
-    document.getElementById("c").innerText = cart.length;
+    updateCartBar();
     renderList();
+}
+
+function updateCartBar() {
+    document.getElementById("c").innerText = cart.length;
+    var totalPS5Size = 0;
+    var totalPS5Price = 0;
+    var hasPS5 = false;
+
+    for (var i = 0; i < cart.length; i++) {
+        var parts = cart[i].split("-");
+        if (parts[0] === "ps5") {
+            hasPS5 = true;
+            var info = getPS5Info(parseInt(parts[1], 10));
+            totalPS5Size += info.size;
+            totalPS5Price += info.price;
+        }
+    }
+
+    var summaryEl = document.getElementById("ps5Summary");
+    if (hasPS5) {
+        summaryEl.style.display = "inline";
+        document.getElementById("s").innerText = totalPS5Size;
+        document.getElementById("p").innerText = totalPS5Price;
+    } else {
+        summaryEl.style.display = "none";
+    }
 }
 
 function send() {
@@ -151,19 +211,23 @@ function send() {
     }
     var text = "السلام عليكم كمبيو ستيشن، طلباتي هي:\n";
     var sorted = cart.slice().sort();
+    var totalPS5Size = 0;
+    var totalPS5Price = 0;
+
     for (var i = 0; i < sorted.length; i++) {
         var parts = sorted[i].split("-");
-        text += "- " + parts[0].toUpperCase() + " لعبة رقم #" + parts[1] + "\n";
+        var consoleType = parts[0];
+        var num = parseInt(parts[1], 10);
+
+        if (consoleType === "ps5") {
+            var info = getPS5Info(num);
+            var gameLabel = info.name ? info.name + " (#" + num + ")" : "لعبة رقم #" + num;
+            text += "- PS5 " + gameLabel + " (" + info.size + "GB - " + info.price + " ج)\n";
+            totalPS5Size += info.size;
+            totalPS5Price += info.price;
+        } else {
+            text += "- PS4 لعبة رقم #" + num + "\n";
+        }
     }
     text += "\nإجمالي عدد الألعاب: " + sorted.length;
-    
-    var w1 = "https://";
-    var w2 = "wa." + "me";
-    var w3 = "/201016403048?text=" + encodeURIComponent(text);
-    window.location.href = w1 + w2 + w3;
-}
-
-loadFolder("ps4");
-</script>
-</body>
-</html>
+    if (totalPS5Price > 0) {
