@@ -38,7 +38,7 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <div class="filters">
-    <input type="text" id="q" class="search" placeholder="🔍 ابحث برقم الصورة أو اسم اللعبة..." onkeyup="renderList()">
+    <input type="text" id="q" class="search" placeholder="🔍 ابحث باسم اللعبة أو رقم الصورة..." onkeyup="renderList()">
     <div class="tabs">
         <button class="active" onclick="switchConsole('ps4', this)">ألعاب PS4</button>
         <button onclick="switchConsole('ps5', this)">ألعاب PS5</button>
@@ -61,17 +61,17 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 var githubUser = "weal50588-hash";
 var githubRepo = "compu-station";
 
-// هنا تكتب اسم وحجم وسعر كل لعبة PS5 حسب رقم صورتها
+// هنا اكتب اسم الصورة (بدون .jpg) وقدامها الحجم والسعر (اختياري)
 var ps5Details = {
-    1: { name: "Immortals.of.Aveum", size: 65, price: 100 },
-    2: { name: "Marvel's Spider-Man 2", size: 98, price: 100 },
-    3: { name: "FC 25 (FIFA 25)", size: 55, price: 80 },
-    4: { name: "GTA V PS5", size: 110, price: 120 },
-    5: { name: "Tekken 8", size: 80, price: 100 }
+    "Immortals of Aveum": { size: 65, price: 100 },
+    "Spider-Man 2": { size: 98, price: 100 },
+    "FC 25": { size: 55, price: 80 },
+    "GTA V": { size: 110, price: 120 },
+    "Tekken 8": { size: 80, price: 100 }
 };
 
-// البيانات الافتراضية لأي صورة PS5 لسه مكتبتش بياناتها فوق
-var defaultPS5 = { name: "", size: 70, price: 100 };
+// الحجم والسعر الافتراضي لأي لعبة PS5 لسه مكتبتش تفاصيلها فوق
+var defaultPS5 = { size: 70, price: 100 };
 
 var currentConsole = "ps4";
 var loadedImages = { ps4: [], ps5: [] };
@@ -100,12 +100,17 @@ function loadFolder(folder) {
             for (var i = 0; i < files.length; i++) {
                 var name = files[i].name;
                 if (/\.(jpg|jpeg|png|ico|webp)$/i.test(name)) {
-                    var numMatch = name.match(/\d+/);
+                    var cleanName = name.replace(/\.[^/.]+$/, "");
+                    var numMatch = cleanName.match(/\d+/);
                     var num = numMatch ? parseInt(numMatch[0], 10) : (i + 1);
-                    validImgs.push({ num: num, file: name, url: folder + "/" + name });
+                    validImgs.push({ num: num, cleanName: cleanName, file: name, url: folder + "/" + encodeURIComponent(name) });
                 }
             }
-            validImgs.sort(function(a, b) { return a.num - b.num; });
+            if (folder === "ps4") {
+                validImgs.sort(function(a, b) { return a.num - b.num; });
+            } else {
+                validImgs.sort(function(a, b) { return a.cleanName.localeCompare(b.cleanName); });
+            }
             loadedImages[folder] = validImgs;
             renderList();
         })
@@ -114,8 +119,8 @@ function loadFolder(folder) {
         });
 }
 
-function getPS5Info(num) {
-    return ps5Details[num] ? ps5Details[num] : defaultPS5;
+function getPS5Info(gameName) {
+    return ps5Details[gameName] ? ps5Details[gameName] : defaultPS5;
 }
 
 function renderList() {
@@ -132,24 +137,23 @@ function renderList() {
     var html = "";
     for (var i = 0; i < items.length; i++) {
         var item = items[i];
-        var info = (currentConsole === "ps5") ? getPS5Info(item.num) : null;
-        var titleText = (info && info.name) ? info.name : (label + " رقم #" + item.num);
+        var titleText = (currentConsole === "ps5") ? item.cleanName : ("PS4 رقم #" + item.num);
+        var badgeText = (currentConsole === "ps5") ? ("PS5 #" + (i + 1)) : ("PS4 #" + item.num);
         
-        var matchNum = item.num.toString().indexOf(q) > -1;
-        var matchName = titleText.toLowerCase().indexOf(q) > -1;
-
-        if (q === "" || matchNum || matchName) {
-            var itemKey = currentConsole + "-" + item.num;
+        if (q === "" || titleText.toLowerCase().indexOf(q) > -1) {
+            var itemKey = currentConsole + "::" + (currentConsole === "ps5" ? item.cleanName : item.num);
             var added = cart.indexOf(itemKey) > -1;
             
             var metaHtml = "";
             if (currentConsole === "ps5") {
+                var info = getPS5Info(item.cleanName);
                 metaHtml = '<div class="card-meta">' + info.size + ' GB | ' + info.price + ' ج</div>';
             }
 
-            html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(\'' + itemKey + '\')">' +
+            var safeKey = itemKey.replace(/'/g, "\\'");
+            html += '<div class="card ' + (added ? 'added' : '') + '" onclick="toggle(\'' + safeKey + '\')">' +
                 '<div class="card-img">' +
-                    '<span class="img-num">' + label + ' #' + item.num + '</span>' +
+                    '<span class="img-num">' + badgeText + '</span>' +
                     '<img src="' + item.url + '" loading="lazy">' +
                 '</div>' +
                 '<div class="card-body">' +
@@ -185,10 +189,10 @@ function updateCartBar() {
     var hasPS5 = false;
 
     for (var i = 0; i < cart.length; i++) {
-        var parts = cart[i].split("-");
+        var parts = cart[i].split("::");
         if (parts[0] === "ps5") {
             hasPS5 = true;
-            var info = getPS5Info(parseInt(parts[1], 10));
+            var info = getPS5Info(parts[1]);
             totalPS5Size += info.size;
             totalPS5Price += info.price;
         }
@@ -215,19 +219,13 @@ function send() {
     var totalPS5Price = 0;
 
     for (var i = 0; i < sorted.length; i++) {
-        var parts = sorted[i].split("-");
+        var parts = sorted[i].split("::");
         var consoleType = parts[0];
-        var num = parseInt(parts[1], 10);
+        var val = parts[1];
 
         if (consoleType === "ps5") {
-            var info = getPS5Info(num);
-            var gameLabel = info.name ? info.name + " (#" + num + ")" : "لعبة رقم #" + num;
-            text += "- PS5 " + gameLabel + " (" + info.size + "GB - " + info.price + " ج)\n";
+            var info = getPS5Info(val);
+            text += "- PS5: " + val + " (" + info.size + "GB - " + info.price + " ج)\n";
             totalPS5Size += info.size;
             totalPS5Price += info.price;
         } else {
-            text += "- PS4 لعبة رقم #" + num + "\n";
-        }
-    }
-    text += "\nإجمالي عدد الألعاب: " + sorted.length;
-    if (totalPS5Price > 0) {
