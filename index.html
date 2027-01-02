@@ -127,7 +127,6 @@ function renderList() {
     var box = document.getElementById("list");
     var q = document.getElementById("q").value.trim().toLowerCase();
     var items = loadedImages[currentConsole];
-    var label = currentConsole.toUpperCase();
     
     if (items.length === 0) {
         box.innerHTML = '<div class="status">لا توجد صور في هذا القسم حالياً.</div>';
