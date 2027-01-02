@@ -52,7 +52,6 @@ body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #fff;
 </div>
 
 <script>
-// بيانات مستودع GitHub الخاص بك لقراءة الصور الموجودة فعلاً بدون عد على الفاضي
 var githubUser = "weal50588-hash";
 var githubRepo = "compu-station";
 
@@ -60,7 +59,6 @@ var currentConsole = "ps4";
 var loadedImages = { ps4: [], ps5: [] };
 var cart = [];
 
-// دالة تجلب قائمة الصور الموجودة فعلاً داخل الفولدر من GitHub مباشرة
 function loadFolder(folder) {
     var box = document.getElementById("list");
     if (loadedImages[folder].length > 0) {
@@ -69,10 +67,12 @@ function loadFolder(folder) {
     }
     box.innerHTML = '<div class="status">جاري تحميل صور ' + folder.toUpperCase() + '... ⏳</div>';
     
-   var host = "https://github.com";
-var apiUrl = host + "/repos/" + githubUser + "/" + githubRepo + "/contents/" + folder;
-
-    fetch(apiUrl)
+    // تجميع رابط الـ API بطريقة تمنع حذفه أثناء النسخ
+    var p1 = "https://";
+    var p2 = "api." + "github.com";
+    var p3 = "/repos/" + githubUser + "/" + githubRepo + "/contents/" + folder;
+    
+    fetch(p1 + p2 + p3)
         .then(function(res) { return res.json(); })
         .then(function(files) {
             if (!Array.isArray(files)) {
@@ -82,14 +82,12 @@ var apiUrl = host + "/repos/" + githubUser + "/" + githubRepo + "/contents/" + f
             var validImgs = [];
             for (var i = 0; i < files.length; i++) {
                 var name = files[i].name;
-                // فلترة ملفات الصور فقط واستخراج الرقم منها
                 if (/\.(jpg|jpeg|png|ico|webp)$/i.test(name)) {
                     var numMatch = name.match(/\d+/);
                     var num = numMatch ? parseInt(numMatch[0], 10) : (i + 1);
                     validImgs.push({ num: num, file: name, url: folder + "/" + name });
                 }
             }
-            // ترتيب الصور تصاعدياً حسب الرقم
             validImgs.sort(function(a, b) { return a.num - b.num; });
             loadedImages[folder] = validImgs;
             renderList();
@@ -159,11 +157,12 @@ function send() {
     }
     text += "\nإجمالي عدد الألعاب: " + sorted.length;
     
-    var url = "https://wa.me" + "/201016403048?text=" + encodeURIComponent(text);
-    window.location.href = url;
+    var w1 = "https://";
+    var w2 = "wa." + "me";
+    var w3 = "/201016403048?text=" + encodeURIComponent(text);
+    window.location.href = w1 + w2 + w3;
 }
 
-// تحميل قسم PS4 تلقائياً عند فتح الصفحة
 loadFolder("ps4");
 </script>
 </body>
