@@ -69,7 +69,9 @@ function loadFolder(folder) {
     }
     box.innerHTML = '<div class="status">جاري تحميل صور ' + folder.toUpperCase() + '... ⏳</div>';
     
-    var apiUrl = "https://github.com" + githubUser + "/" + githubRepo + "/contents/" + folder;
+   var host = "https://github.com";
+var apiUrl = host + "/repos/" + githubUser + "/" + githubRepo + "/contents/" + folder;
+
     fetch(apiUrl)
         .then(function(res) { return res.json(); })
         .then(function(files) {
