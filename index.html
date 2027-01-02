@@ -228,3 +228,20 @@ function send() {
             totalPS5Size += info.size;
             totalPS5Price += info.price;
         } else {
+            text += "- PS4 لعبة رقم #" + val + "\n";
+        }
+    }
+    text += "\nإجمالي عدد الألعاب: " + sorted.length;
+    if (totalPS5Price > 0) {
+        text += "\nمساحة ألعاب PS5: " + totalPS5Size + " GB";
+        text += "\nإجمالي سعر PS5: " + totalPS5Price + " جنيه";
+    }
+    
+    var url = "https://wa.me" + "/201016403048?text=" + encodeURIComponent(text);
+    window.location.href = url;
+}
+
+loadFolder("ps4");
+</script>
+</body>
+</html>
